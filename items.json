@@ -34,7 +34,7 @@
   { "item_name": "Grappling Hook", "weight_lb": 4, "gold": 2 },
   { "item_name": "Healer's Kit", "weight_lb": 3, "gold": 5 },
   { "item_name": "Holy Water", "weight_lb": 1, "gold": 25 },
-  { "item_name": "Huntring Trap", "weight_lb": 25, "gold": 5 },
+  { "item_name": "Hunting Trap", "weight_lb": 25, "gold": 5 },
   { "item_name": "Ink", "weight_lb": 0, "gold": 10 },
   { "item_name": "Ink Pen", "weight_lb": 0, "gold": 0.02 },
   { "item_name": "Jug", "weight_lb": 4, "gold": 0.02 },

@@ -63,9 +63,15 @@ def main():
 	total_gold = 0
 
 	for item, quantity in entries:
-		total_weight += item.weight_lb * quantity
-		total_gold += item.gold * quantity
+		line_weight = item.weight_lb * quantity
+		line_gold = item.gold * quantity
 
+		total_weight += line_weight
+		total_gold += line_gold
+
+		print(f"{item.item_name}: {line_gold}gp, {line_weight}lbs")
+
+	print()
 	print(f"Total weight: {total_weight}lbs")
 	print(f"Total gold: {total_gold}gp")
 

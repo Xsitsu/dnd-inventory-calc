@@ -68,7 +68,7 @@
   { "item_name": "Signal Whistle", "weight_lb": 0, "gold": 0.05 },
   { "item_name": "Spell Scroll (Cantrip)", "weight_lb": 0, "gold": 30 },
   { "item_name": "Spell Scroll (Level 1)", "weight_lb": 0, "gold": 50 },
-  { "item_name": "Spikes, Iron", "weight_lb": 5, "gold": 1 },
+  { "item_name": "Iron Spikes", "weight_lb": 0.5, "gold": 0.1 },
   { "item_name": "Spyglass", "weight_lb": 1, "gold": 1000 },
   { "item_name": "String", "weight_lb": 0, "gold": 0.1 },
   { "item_name": "Tent", "weight_lb": 20, "gold": 2 },
@@ -152,10 +152,10 @@
   { "item_name": "Navigator's Tools", "weight_lb": 2, "gold": 25 },
   { "item_name": "Poisoner's Kit", "weight_lb": 2, "gold": 50 },
   { "item_name": "Thieves' Tools", "weight_lb": 1, "gold": 25 },
-  { "item_name": "Arrow x20", "weight_lb": 1, "gold": 1 },
-  { "item_name": "Bolt x20", "weight_lb": 1.5, "gold": 1 },
-  { "item_name": "Bullet, Firearm x 120", "weight_lb": 2, "gold": 3 },
-  { "item_name": "Bullet, Sling x20", "weight_lb": 1.5, "gold": 0.04 },
-  { "item_name": "Needle x50", "weight_lb": 1, "gold": 1 }
+  { "item_name": "Arrow", "weight_lb": 0.05, "gold": 0.05 },
+  { "item_name": "Bolt", "weight_lb": 0.075, "gold": 0.05 },
+  { "item_name": "Bullet, Firearm", "weight_lb": 0.1, "gold": 0.15 },
+  { "item_name": "Bullet, Sling", "weight_lb": 0.075, "gold": 0.002 },
+  { "item_name": "Needle", "weight_lb": 0.02, "gold": 0.02 }
 ]
 

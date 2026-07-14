@@ -62,6 +62,7 @@ def main():
 	total_weight = 0
 	total_gold = 0
 
+	rows = []
 	for item, quantity in entries:
 		line_weight = item.weight_lb * quantity
 		line_gold = item.gold * quantity
@@ -69,7 +70,22 @@ def main():
 		total_weight += line_weight
 		total_gold += line_gold
 
-		print(f"{item.item_name}: {line_gold}gp, {line_weight}lbs")
+		rows.append((item.item_name, str(quantity), f"{line_gold}gp", f"{line_weight}lbs"))
+
+	headers = ("Item", "Qty", "Gold", "Weight")
+	widths = [len(header) for header in headers]
+	for row in rows:
+		for i, value in enumerate(row):
+			widths[i] = max(widths[i], len(value))
+
+	def print_row(values):
+		name, qty, gold, weight = values
+		print(f"{name.ljust(widths[0])}  {qty.rjust(widths[1])}  {gold.rjust(widths[2])}  {weight.rjust(widths[3])}")
+
+	print_row(headers)
+	print_row(["-" * w for w in widths])
+	for row in rows:
+		print_row(row)
 
 	print()
 	print(f"Total weight: {total_weight}lbs")

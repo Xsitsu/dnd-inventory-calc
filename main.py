@@ -13,15 +13,61 @@ class BadFileException:
 
 
 ap = argparse.ArgumentParser()
+ap.add_argument("equipment_list", help="Path to a plaintext file listing equipment as 'item_name,quantity' per line")
 args = ap.parse_args()
+
+
+def parse_equipment_list(path, item_dict):
+	entries = []
+
+	with open(path, 'r') as f:
+		lines = f.readlines()
+
+	for line_num, line in enumerate(lines, start=1):
+		if not line.strip():
+			continue
+
+		columns = line.split(',')
+		if len(columns) != 2:
+			raise ValueError(f"Line {line_num} is malformed: expected 2 comma-separated columns, found {len(columns)}: '{line.strip()}'")
+
+		item_name = columns[0].strip()
+		quantity_str = columns[1].strip()
+
+		if not item_name:
+			raise ValueError(f"Line {line_num} is malformed: item name is empty")
+
+		if item_name not in item_dict:
+			raise ValueError(f"Line {line_num} is malformed: unknown item '{item_name}'")
+
+		try:
+			quantity = int(quantity_str)
+		except ValueError:
+			raise ValueError(f"Line {line_num} is malformed: quantity '{quantity_str}' is not an integer") from None
+
+		if quantity < 0:
+			raise ValueError(f"Line {line_num} is malformed: quantity '{quantity}' cannot be negative")
+
+		entries.append((item_dict[item_name], quantity))
+
+	return entries
 
 
 def main():
 	p = parser.Parser(JSON_FILE_PATH)
 	item_dict = p.parse()
 
-	for name, item in item_dict.items():
-		print(item)
+	entries = parse_equipment_list(args.equipment_list, item_dict)
+
+	total_weight = 0
+	total_gold = 0
+
+	for item, quantity in entries:
+		total_weight += item.weight_lb * quantity
+		total_gold += item.gold * quantity
+
+	print(f"Total weight: {total_weight}lbs")
+	print(f"Total gold: {total_gold}gp")
 
 
 main()

@@ -68,7 +68,7 @@
   { "item_name": "Signal Whistle", "weight_lb": 0, "gold": 0.05 },
   { "item_name": "Spell Scroll (Cantrip)", "weight_lb": 0, "gold": 30 },
   { "item_name": "Spell Scroll (Level 1)", "weight_lb": 0, "gold": 50 },
-  { "item_name": "Iron Spikes", "weight_lb": 0.5, "gold": 0.1 },
+  { "item_name": "Spikes: Iron", "weight_lb": 0.5, "gold": 0.1 },
   { "item_name": "Spyglass", "weight_lb": 1, "gold": 1000 },
   { "item_name": "String", "weight_lb": 0, "gold": 0.1 },
   { "item_name": "Tent", "weight_lb": 20, "gold": 2 },

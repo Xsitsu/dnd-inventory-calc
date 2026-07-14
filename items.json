@@ -1,4 +1,10 @@
 [
+  { "item_name": "Coin: Gold", "weight_lb": 0.02, "gold": 1 },
+
+  { "item_name": "Druidic Focus: Sprig", "weight_lb": 0, "gold": 1 },
+  { "item_name": "Druidic Focus: Staff", "weight_lb": 4, "gold": 5 },
+  { "item_name": "Druidic Focus: Wand", "weight_lb": 1, "gold": 10 },
+
   { "item_name": "Acid", "weight_lb": 1, "gold": 25 },
   { "item_name": "Alchemist's Fire", "weight_lb": 1, "gold": 50 },
   { "item_name": "Antitoxin", "weight_lb": 0, "gold": 50 },

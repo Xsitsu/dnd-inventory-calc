@@ -1,15 +1,14 @@
 class Container:
-	def __init__(self, container_name, container_item=None):
+	def __init__(self, container_name):
 		self.container_name = container_name
-		self._container_item = container_item
 
 		self.items = []
 		self._item_index = dict()
 
 		self.containers = []
 
-		self.weight_lb = container_item.weight_lb if container_item else 0
-		self.gold = container_item.gold if container_item else 0
+		self.weight_lb = 0
+		self.gold = 0
 
 	def __str__(self):
 		return f"Container({self.container_name})"

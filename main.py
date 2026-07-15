@@ -19,7 +19,7 @@ args = ap.parse_args()
 
 
 def parse_equipment_list(path, item_dict):
-	root = container.Container("", None)
+	root = container.Container("")
 	stack = [root]
 
 	with open(path, 'r') as f:
@@ -34,7 +34,7 @@ def parse_equipment_list(path, item_dict):
 
 		if stripped.startswith('>'):
 			container_name = stripped[1:].strip()
-			new_container = container.Container(container_name, item_dict.get(container_name))
+			new_container = container.Container(container_name)
 			stack[-1].add_container(new_container)
 			stack.append(new_container)
 			continue

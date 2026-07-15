@@ -4,6 +4,7 @@ import sys
 import argparse
 
 import parser
+import container
 
 JSON_FILE_PATH = "./items.json"
 
@@ -18,8 +19,8 @@ args = ap.parse_args()
 
 
 def parse_equipment_list(path, item_dict):
-	entries = []
-	open_container = None
+	root = container.Container("", None)
+	stack = [root]
 
 	with open(path, 'r') as f:
 		lines = f.readlines()
@@ -32,19 +33,17 @@ def parse_equipment_list(path, item_dict):
 			continue
 
 		if stripped.startswith('>'):
-			if open_container is not None:
-				raise ValueError(f"Line {line_num} is malformed: cannot open container '{stripped[1:].strip()}' while container '{open_container}' is still open")
-
-			open_container = stripped[1:].strip()
-			entries.append(('open', open_container))
+			container_name = stripped[1:].strip()
+			new_container = container.Container(container_name, item_dict.get(container_name))
+			stack[-1].add_container(new_container)
+			stack.append(new_container)
 			continue
 
 		if stripped.startswith('<'):
-			if open_container is None:
+			if len(stack) == 1:
 				raise ValueError(f"Line {line_num} is malformed: no container is open to close")
 
-			entries.append(('close',))
-			open_container = None
+			stack.pop()
 			continue
 
 		columns = stripped.split(',')
@@ -68,54 +67,41 @@ def parse_equipment_list(path, item_dict):
 		if quantity < 0:
 			raise ValueError(f"Line {line_num} is malformed: quantity '{quantity}' cannot be negative")
 
-		entries.append(('item', item_dict[item_name], quantity))
+		stack[-1].add_item(item_dict[item_name], quantity)
 
-	if open_container is not None:
-		raise ValueError(f"Container '{open_container}' was never closed")
+	if len(stack) != 1:
+		raise ValueError(f"Container '{stack[-1].container_name}' was never closed")
 
-	return entries
+	return root
+
+
+def collect_rows(cont, depth, prepared):
+	indent = "  " * depth
+
+	for item, count in cont.items:
+		line_weight = item.weight_lb * count
+		line_gold = item.gold * count
+		row = (f"{indent}{item.item_name}", str(count), f"{line_gold}gp", f"{line_weight}lbs")
+		prepared.append(('item', row))
+
+	for child in cont.containers:
+		prepared.append(('open', depth, child.container_name))
+		collect_rows(child, depth + 1, prepared)
+
+		row = (f"{indent}{child.container_name} total", "", f"{child.total_gold()}gp", f"{child.total_weight()}lbs")
+		prepared.append(('total', row))
 
 
 def main():
 	p = parser.Parser(JSON_FILE_PATH)
 	item_dict = p.parse()
 
-	entries = parse_equipment_list(args.equipment_list, item_dict)
+	root = parse_equipment_list(args.equipment_list, item_dict)
 
 	prepared = []
-	total_weight = 0
-	total_gold = 0
+	collect_rows(root, 0, prepared)
 
-	container_name = None
-	container_weight = 0
-	container_gold = 0
-
-	for entry in entries:
-		if entry[0] == 'item':
-			_, item, quantity = entry
-			line_weight = item.weight_lb * quantity
-			line_gold = item.gold * quantity
-			row = (item.item_name, str(quantity), f"{line_gold}gp", f"{line_weight}lbs")
-			prepared.append(('item', row))
-
-			total_weight += line_weight
-			total_gold += line_gold
-			if container_name is not None:
-				container_weight += line_weight
-				container_gold += line_gold
-		elif entry[0] == 'open':
-			container_name = entry[1]
-			container_weight = 0
-			container_gold = 0
-			prepared.append(entry)
-		elif entry[0] == 'close':
-			row = (f"{container_name} total", "", f"{container_gold}gp", f"{container_weight}lbs")
-			prepared.append(('total', row))
-			container_name = None
-		else:
-			prepared.append(entry)
-
-	total_row = ("Total", "", f"{total_gold}gp", f"{total_weight}lbs")
+	total_row = ("Total", "", f"{root.total_gold()}gp", f"{root.total_weight()}lbs")
 
 	headers = ("Item", "Qty", "Gold", "Weight")
 	widths = [len(header) for header in headers]
@@ -137,7 +123,8 @@ def main():
 		tag = entry[0]
 
 		if tag == 'open':
-			print(f"> {entry[1]}")
+			_, depth, name = entry
+			print(f"{'  ' * depth}> {name}")
 		elif tag == 'total':
 			print()
 			print_row(entry[1])

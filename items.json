@@ -5,6 +5,9 @@
   { "item_name": "Coin: Gold", "weight_lb": 0.02, "gold": 1 },
   { "item_name": "Coin: Platinum", "weight_lb": 0.02, "gold": 10 },
 
+  { "item_name": "Water: Pint", "weight_lb": 1, "gold": 0},
+  { "item_name": "Water: Gallon", "weight_lb": 8, "gold": 0 },
+
   { "item_name": "Druidic Focus: Sprig", "weight_lb": 0, "gold": 1 },
   { "item_name": "Druidic Focus: Staff", "weight_lb": 4, "gold": 5 },
   { "item_name": "Druidic Focus: Wand", "weight_lb": 1, "gold": 10 },
@@ -85,7 +88,7 @@
   { "item_name": "Tinderbox", "weight_lb": 1, "gold": 0.5 },
   { "item_name": "Torch", "weight_lb": 1, "gold": 0.01 },
   { "item_name": "Vial", "weight_lb": 0, "gold": 1 },
-  { "item_name": "Waterskin", "weight_lb": 5, "gold": 0.2 },
+  { "item_name": "Waterskin", "weight_lb": 1, "gold": 0.2 },
   { "item_name": "Club", "weight_lb": 2, "gold": 0.1 },
   { "item_name": "Dagger", "weight_lb": 1, "gold": 2 },
   { "item_name": "Greatclub", "weight_lb": 10, "gold": 0.2 },

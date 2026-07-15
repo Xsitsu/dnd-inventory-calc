@@ -83,22 +83,48 @@ def main():
 	entries = parse_equipment_list(args.equipment_list, item_dict)
 
 	prepared = []
+	total_weight = 0
+	total_gold = 0
+
+	container_name = None
+	container_weight = 0
+	container_gold = 0
+
 	for entry in entries:
 		if entry[0] == 'item':
 			_, item, quantity = entry
 			line_weight = item.weight_lb * quantity
 			line_gold = item.gold * quantity
 			row = (item.item_name, str(quantity), f"{line_gold}gp", f"{line_weight}lbs")
-			prepared.append(('item', line_weight, line_gold, row))
+			prepared.append(('item', row))
+
+			total_weight += line_weight
+			total_gold += line_gold
+			if container_name is not None:
+				container_weight += line_weight
+				container_gold += line_gold
+		elif entry[0] == 'open':
+			container_name = entry[1]
+			container_weight = 0
+			container_gold = 0
+			prepared.append(entry)
+		elif entry[0] == 'close':
+			row = (f"{container_name} total", "", f"{container_gold}gp", f"{container_weight}lbs")
+			prepared.append(('total', row))
+			container_name = None
 		else:
 			prepared.append(entry)
+
+	total_row = ("Total", "", f"{total_gold}gp", f"{total_weight}lbs")
 
 	headers = ("Item", "Qty", "Gold", "Weight")
 	widths = [len(header) for header in headers]
 	for entry in prepared:
-		if entry[0] == 'item':
-			for i, value in enumerate(entry[3]):
+		if entry[0] in ('item', 'total'):
+			for i, value in enumerate(entry[1]):
 				widths[i] = max(widths[i], len(value))
+	for i, value in enumerate(total_row):
+		widths[i] = max(widths[i], len(value))
 
 	def print_row(values):
 		name, qty, gold, weight = values
@@ -107,44 +133,20 @@ def main():
 	print_row(headers)
 	print_row(["-" * w for w in widths])
 
-	total_weight = 0
-	total_gold = 0
-
-	container_name = None
-	container_weight = 0
-	container_gold = 0
-
 	for entry in prepared:
 		tag = entry[0]
 
 		if tag == 'open':
-			container_name = entry[1]
-			container_weight = 0
-			container_gold = 0
-
+			print(f"> {entry[1]}")
+		elif tag == 'total':
 			print()
-			print(f"> {container_name}")
-		elif tag == 'close':
-			print(f"{container_name} total weight: {container_weight}lbs")
-			print(f"{container_name} total gold: {container_gold}gp")
+			print_row(entry[1])
 			print()
-
-			container_name = None
 		else:
-			_, line_weight, line_gold, row = entry
-
-			total_weight += line_weight
-			total_gold += line_gold
-
-			if container_name is not None:
-				container_weight += line_weight
-				container_gold += line_gold
-
-			print_row(row)
+			print_row(entry[1])
 
 	print()
-	print(f"Total weight: {total_weight}lbs")
-	print(f"Total gold: {total_gold}gp")
+	print_row(total_row)
 
 
 main()

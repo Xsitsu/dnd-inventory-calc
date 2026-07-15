@@ -24,6 +24,8 @@ def parse_equipment_list(path, item_dict):
 		lines = f.readlines()
 
 	for line_num, line in enumerate(lines, start=1):
+		line = line.split('#', 1)[0]
+
 		if not line.strip():
 			continue
 

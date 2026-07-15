@@ -1,5 +1,9 @@
 [
+  { "item_name": "Coin: Copper", "weight_lb": 0.02, "gold": 0.01 },
+  { "item_name": "Coin: Silver", "weight_lb": 0.02, "gold": 0.1 },
+  { "item_name": "Coin: Electrum", "weight_lb": 0.02, "gold": 0.5 },
   { "item_name": "Coin: Gold", "weight_lb": 0.02, "gold": 1 },
+  { "item_name": "Coin: Platinum", "weight_lb": 0.02, "gold": 10 },
 
   { "item_name": "Druidic Focus: Sprig", "weight_lb": 0, "gold": 1 },
   { "item_name": "Druidic Focus: Staff", "weight_lb": 4, "gold": 5 },

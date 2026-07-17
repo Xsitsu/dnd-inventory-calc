@@ -1,0 +1,81 @@
+> On Person
+
+Clothes: Traveler's,1
+Studded Leather Armor,1
+
+Scimitar,1
+Shortsword,1
+Shortbow,1
+Light Hammer,1
+Druidic Focus: Wand,1
+
+Quiver,1
+> Quiver 1
+Arrow,20
+<
+
+
+Backpack,1
+Pouch,4
+
+> Backback Combo
+
+> Strapped to Backpack
+Bedroll,1
+Rope,1
+Crowbar,1
+Cartographer's Tools,1
+Waterskin,1
+
+> Waterskin
+Water: Pint,4
+<
+
+<
+
+> Backpack Contents
+Tent,1
+
+Jug,1
+> Jug
+Water: Pint,4
+<
+
+
+# coin pouch
+Pouch,1
+
+> Pouch - Coins
+Coin: Gold,30
+Coin: Silver,2
+Coin: Copper,8
+<
+
+<
+
+<
+
+> Belt Pouches etc
+
+> Pouch 1
+Net,1
+Ball Bearings,1
+<
+
+> Pouch 2
+Grappling Hook,1
+Caltrops,1
+<
+
+> Pouch 3
+Spikes: Iron,10
+Mirror,1
+<
+
+> Pouch 4
+Dagger,6
+<
+
+<
+
+<

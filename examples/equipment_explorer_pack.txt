@@ -1,0 +1,21 @@
+> Explorer's Pack
+Backpack,1
+
+> Strapped to Backpack
+
+Bedroll,1
+Waterskin,1
+Rope,1
+
+Oil,2
+Tinderbox,1
+
+<
+
+> Backpack Contents
+Rations,10
+Torch,10
+<
+
+<
+

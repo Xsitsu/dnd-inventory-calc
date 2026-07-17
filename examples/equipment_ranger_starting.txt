@@ -1,0 +1,21 @@
+> On Person
+
+Studded Leather Armor,1
+Scimitar,1
+Shortsword,1
+Longbow,1
+
+Quiver,1
+
+> Quiver
+Arrow,20
+<
+
+Druidic Focus: Sprig,1
+
+Explorer's Pack,1
+
+Coin: Gold,7
+
+<
+
